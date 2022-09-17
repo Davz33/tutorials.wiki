@@ -1,7 +1,9 @@
 # Preparation
 Change shell user to _postgres_:  
-`sudo -i -u postgres`
+`sudo -i -u postgres`  
 
+***
+  
 # Access
 ## Create a new user
 `createuser username`
@@ -14,6 +16,8 @@ First, enter psql
 `ALTER USER username WITH ENCRYPTED PASSWORD 'password';`
 ### Grant (all) privileges to a user
 `GRANT ALL PRIVILEGES ON DATABASE dbname TO username;`
+
+***
 
 # Data
 ## Move a table to a different database
