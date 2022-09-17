@@ -25,6 +25,8 @@ First, enter psql
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
+### Copy content into a table from .csv
+COPY tablename FROM '/path/to/records.csv' CSV HEADER;
 ### List all primary keys
 `SELECT conrelid::regclass AS table_name,  
        conname AS primary_key,
