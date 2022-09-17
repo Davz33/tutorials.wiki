@@ -15,7 +15,7 @@ for all other cases:
 if postgres shows only `127.0.0.1`, it means only localhost connections are allowed  
 
 look for the location of your postgres config file named postgres.conf  
-`-u postgres psql -c 'SHOW config_file`  
+`-u postgres psql -c 'SHOW config_file'`  
 
 ### edit postgres.conf:    
 `listen_addresses = 0.0.0.0`  
