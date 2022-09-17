@@ -38,7 +38,7 @@ ORDER  BY conrelid::regclass::text, contype DESC;`
 ### Add a primary key to a table
 `ALTER TABLE tablename ADD PRIMARY KEY ("column1","column2");`
 ### Delete a table
-If you don't find yourself in the DB you want, type and run `\q` to go back to the main shell, then log into the desired db using `psql -d dbname`
+If you don't find yourself in the DB you want, type and run `\q` to go back to the main shell, then log into the desired db using `psql -d dbname`  
 `DROP TABLE tablename;`
 
 
