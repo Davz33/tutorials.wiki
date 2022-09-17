@@ -17,7 +17,7 @@ Apply the changes via `service iptables restart` or, on systemctl based systems,
 A postgres record showing `127.0.0.1` means only localhost connections are allowed .  
 
 Look for the location of your postgres config file named postgres.conf:  
-`-u postgres psql -c 'SHOW config_file'`  
+`sudo -u postgres psql -c 'SHOW config_file';`  
 
 ### Edit postgres.conf:    
 `listen_addresses = 0.0.0.0`  
