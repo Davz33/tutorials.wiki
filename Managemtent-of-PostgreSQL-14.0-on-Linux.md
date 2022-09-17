@@ -1,0 +1,36 @@
+# Preparation
+Change shell user to _postgres_:  
+`sudo -i -u postgres`
+
+# Access
+## Create a new user
+`createuser username`
+## Create a new DB
+`createdb dbname`
+## psql statements for DBs management
+First, enter psql  
+`sudo -u postgres psql`
+### Change a user's password
+`ALTER USER username WITH ENCRYPTED PASSWORD 'password';`
+### Grant (all) privileges to a user
+`GRANT ALL PRIVILEGES ON DATABASE dbname TO username;`
+### List all primary keys
+`SELECT conrelid::regclass AS table_name,  
+       conname AS primary_key,
+       pg_get_constraintdef(oid)
+FROM   pg_constraint
+WHERE  contype = 'p'
+AND    connamespace = 'public'::regnamespace
+ORDER  BY conrelid::regclass::text, contype DESC;`
+### Add a primary key to a table
+`ALTER TABLE tablename ADD PRIMARY KEY ("column1","column2");`
+
+# Data
+## Move a table to a different database
+`pg_dump -t table_to_copy source_db | psql target_db`
+
+
+
+
+
+
