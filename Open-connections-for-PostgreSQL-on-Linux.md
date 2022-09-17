@@ -1,11 +1,14 @@
 ### Open the desired port (default for postgres is TCP 5432)  
-for firewall-d based systems via:  
+* for firewall-d based systems via:  
 `firewall-cmd --zone=public --add-port=5432/tcp --permanent`  
 `firewall-cmd --reload`  
-for ufw based systems via:  
+
+* for ufw based systems via:  
 `ufw allow 5432`  
-for all other cases:  
-`iptables -A INPUT -p tcp --dport 5432 -j ACCEPT` followed by `service iptables restart` or, on systemctl based systems, `systemctl restart iptables` .  
+* for all other cases:  
+`iptables -A INPUT -p tcp --dport 5432 -j ACCEPT`  
+
+Apply the changes via `service iptables restart` or, on systemctl based systems, `systemctl restart iptables` .  
 
 
 ### Check that postgres is listening and which port is it listening on (default is TCP 5432)  
