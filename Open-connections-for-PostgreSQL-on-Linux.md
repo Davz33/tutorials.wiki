@@ -5,25 +5,27 @@ for firewall-d based systems via:
 for ufw based systems via:  
 `ufw allow 5432`  
 for all other cases:  
-`iptables -A INPUT -p tcp --dport 5432 -j ACCEPT` followed by   
-`service iptables restart` or, for systemctl based systems, `systemctl restart iptables`
+`iptables -A INPUT -p tcp --dport 5432 -j ACCEPT` followed by `service iptables restart` or, on systemctl based systems, `systemctl restart iptables` .  
 
 
 ### Check that postgres is listening and which port is it listening on (default is TCP 5432)  
 `netstat -tulpn | grep LISTEN`  
 
-if postgres shows only `127.0.0.1`, it means only localhost connections are allowed  
+A postgres record showing `127.0.0.1` means only localhost connections are allowed .  
 
-look for the location of your postgres config file named postgres.conf  
+Look for the location of your postgres config file named postgres.conf:  
 `-u postgres psql -c 'SHOW config_file'`  
 
-### edit postgres.conf:    
+### Edit postgres.conf:    
 `listen_addresses = 0.0.0.0`  
 `port = 5432`  
  
-### edit pg_hba.conf
-it is located in the same directory as postgres.conf  
-Add `host  all  all  0.0.0.0/0  md5` and `host  all  all  ::/0  md5` at the end of the file  
+### Edit pg_hba.conf
+It is located in the same directory as postgres.conf .   
+Add `host dbname username 0.0.0.0/0  scram-sha-256` and `host  dbname  username ::/0  scram-sha-256` to the end of the file .  
+You can replace _dbname_ and _username_ with _all_ to allow any user access to all remote DBs. For a newly created user to operate on a certain DB, you still need to grant writing / reading permissions manually via `ALTER ROLE` statements .  
 
-### restart postgres  
+If you're going to connect to PostgreSQL from a static IP, you can put that in place of `0.0.0.0` and remove the line with `::/0` .     
+ 
+### Restart postgres  
 `systemctl restart postgresql.service`
