@@ -8,7 +8,7 @@
 * for all other cases:  
 `iptables -A INPUT -p tcp --dport 5432 -j ACCEPT`  
 
-Apply the changes via `service iptables restart` or, on systemctl based systems, `systemctl restart iptables` .  
+Apply the changes via `firewall-cmd --reload' or 'ufw reload'
 
 
 ### Check that postgres is listening and which port is it listening on (default is TCP 5432)  
