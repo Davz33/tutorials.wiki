@@ -9,6 +9,8 @@ Change shell user to _postgres_:
 `createuser username`
 ## Create a new DB
 `createdb dbname`
+## switch to db
+`\c dbname`
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
