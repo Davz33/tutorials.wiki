@@ -20,7 +20,7 @@ Look for the location of your postgres config file named postgres.conf:
 `sudo -u postgres psql -c 'SHOW config_file';`  
 
 ### Edit postgres.conf:    
-`listen_addresses = 0.0.0.0`  
+`listen_addresses = '*'`  
 `port = 5432`  
  
 ### Edit pg_hba.conf
