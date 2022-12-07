@@ -7,7 +7,9 @@ Change shell user to _postgres_:
 # Access
 ## Create a new user
 `createuser username`
-## Create a new DB
+## List all databases
+\l
+## Create a new database
 `createdb dbname`
 ## switch to db
 `\c dbname`
