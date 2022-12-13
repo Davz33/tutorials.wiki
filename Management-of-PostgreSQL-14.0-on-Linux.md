@@ -14,7 +14,7 @@ Change shell user to _postgres_:
 ## switch to db
 `\c dbname`
 ## run .sql file from command line
-`psql -h host -U username -d myDataBase -a -f init.sql`
+`psql -h host -U usr -d myDB -a -f createtable.sql`
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
