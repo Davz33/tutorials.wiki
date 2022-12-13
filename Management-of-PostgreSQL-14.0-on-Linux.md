@@ -8,11 +8,13 @@ Change shell user to _postgres_:
 ## Create a new user
 `createuser username`
 ## List all databases
-\l
+`\l`
 ## Create a new database
 `createdb dbname`
 ## switch to db
 `\c dbname`
+## run .sql file from command line
+`psql -h host -U username -d myDataBase -a -f init.sql`
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
