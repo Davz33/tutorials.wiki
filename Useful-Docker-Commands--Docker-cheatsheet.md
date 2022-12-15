@@ -3,6 +3,9 @@
 # Docker Containers
 ## List docker containers
 `docker ps`
+## Run docker container detached and interactively
+`docker run -it -d author/dockername /bin/bash`  
+Note the `-d` option, which stands for detached: this means that the command you run the container with (`/bin/bash`), will run in the background so that the container will live through the termination of the current shell session.
 # Docker Images
 ## List docker images
 `docker image ls`
