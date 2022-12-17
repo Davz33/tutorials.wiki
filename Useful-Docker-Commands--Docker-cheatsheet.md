@@ -6,10 +6,17 @@
 ## List all docker containers
 `docker ps -a`
 ## Pause docker container
-`docker container pause <container ID or name>`
+`docker container pause <container ID or NAME>`
 ## Run docker container detached and interactively
 `docker run -it -d author/dockername /bin/bash`  
 Note the `-d` option, which stands for detached: this means that the command you run the container with (`/bin/bash`), will run in the background so that the container will live through the termination of the current shell session.
+## Stop a docker container
+**warning:** make sure to save configurations and apps you'll need again before stopping your container.  
+You should have either  
+* stored those on container locations mapped to host via volumes flags (`-v path:path`)
+* saved the entire state of the container to a docker image via `docker commit`  
+  
+`docker container stop <container ID or NAME>`
 # Docker Images
 ## List docker images
 `docker image ls`
