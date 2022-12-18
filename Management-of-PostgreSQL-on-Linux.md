@@ -21,7 +21,7 @@ First, enter psql
 > by the Ctrl+D keystroke you can exit psql.
 ### List all databases
 `\l`
-### List all users
+### List all users and their roles' attributes
 `\du+`
 ### switch to a database
 `\c dbname`
