@@ -5,7 +5,7 @@ Upon fresh install, you'll need to log in as _postgres_ to run the following sta
 `sudo -i -u postgres`  or  `su - postgres`  
 > by the Ctrl+D keystroke you'll go back to your prior log-in.
 ***
-# Access
+# Access & Metadata
 
 ## Shell statements
 ### Create a new user
@@ -48,6 +48,13 @@ SELECT usename AS role,
  END attributes
 FROM pg_catalog.pg_user
 ORDER BY role desc;
+```
+### List all table sizes
+and show them by descending size  
+```
+SELECT table_schema, table_name, pg_relation_size('"'||table_schema||'"."'||table_name||'"')
+FROM information_schema.tables
+ORDER by 3 desc;
 ```
 ***
 
