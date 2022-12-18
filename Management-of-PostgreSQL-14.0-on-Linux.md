@@ -1,12 +1,9 @@
 # Preparation
-Change shell user to _postgres_:  
-`sudo -i -u postgres`  
-
+Upon fresh install, you'll need to log in as _postgres_ to run the following statements. You can switch to the user postgres via:  :  
+`sudo -i -u postgres`  or  `su - postgres`  
+> by Ctrl+C keystroke you'll go back to your prior log-in.
 ***
 # Access
-Upon fresh install, you'll need to log in as postgres to run the following statements. You can switch to the user postgres via:  
-`su - postgres`  
-by Ctrl+C keystroke you'll go back to your prior log-in.
 
 ## Shell statements
 ### Create a new user
