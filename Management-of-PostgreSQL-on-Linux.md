@@ -34,7 +34,7 @@ First, enter psql
 `GRANT ALL PRIVILEGES ON DATABASE dbname TO username;`
 ### List all users in current database
 ```
-SELECT usename AS role_name,  
+SELECT usename AS role,  
  CASE  
      WHEN usesuper AND usecreatedb THEN  
 	   CAST('superuser, create database' AS pg_catalog.text)  
@@ -44,9 +44,9 @@ SELECT usename AS role_name,
 	    CAST('create database' AS pg_catalog.text)
      ELSE 
 	    CAST('' AS pg_catalog.text)
-  END role_attributes
+ END attributes
 FROM pg_catalog.pg_user
-ORDER BY role_name desc;
+ORDER BY role desc;
 ```
 ***
 
@@ -62,9 +62,9 @@ First, enter psql
 `COPY tablename FROM '/path/to/records.csv' CSV HEADER;`
 ### List all primary keys
 ```
-SELECT conrelid::regclass AS table_name,  
+SELECT conrelid::regclass AS table,  
        conname AS primary_key,
-       pg_get_constraintdef(oid)
+       pg_get_constraintdef(oid) AS constraint_definition
 FROM   pg_constraint
 WHERE  contype = 'p'
 AND    connamespace = 'public'::regnamespace
