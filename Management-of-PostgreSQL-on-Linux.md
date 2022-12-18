@@ -3,7 +3,7 @@ In most cases, the following is still applicable to more recent releases._
 # Preparation
 Upon fresh install, you'll need to log in as _postgres_ to run the following statements. You can switch to the user postgres via:  :  
 `sudo -i -u postgres`  or  `su - postgres`  
-> by Ctrl+C keystroke you'll go back to your prior log-in.
+> by the Ctrl+D keystroke you'll go back to your prior log-in.
 ***
 # Access
 
@@ -17,7 +17,8 @@ Upon fresh install, you'll need to log in as _postgres_ to run the following sta
 
 ## psql statements
 First, enter psql  
-`sudo -u postgres psql`
+`sudo -u postgres psql` 
+> by the Ctrl+D keystroke you can exit psql.
 ### List all databases
 `\l`
 ### List all users
