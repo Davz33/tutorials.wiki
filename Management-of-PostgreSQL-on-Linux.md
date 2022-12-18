@@ -1,3 +1,5 @@
+> _Note: at the time this tutorial was first drafted, the employed PostgreSQL version was the 14.0 .  
+In most cases, the following is still applicable to more recent releases._
 # Preparation
 Upon fresh install, you'll need to log in as _postgres_ to run the following statements. You can switch to the user postgres via:  :  
 `sudo -i -u postgres`  or  `su - postgres`  
