@@ -3,18 +3,29 @@ Change shell user to _postgres_:
 `sudo -i -u postgres`  
 
 ***
-  
 # Access
-## Create a new user
+Upon fresh install, you'll need to log in as postgres to run the following statements. You can switch to the user postgres via:  
+`su - postgres`  
+by Ctrl+C keystroke you'll go back to your prior log-in.
+
+## Shell statements
+### Create a new user
 `createuser username`
-## List all databases
-`\l`
-## Create a new database
+### Create a new database
 `createdb dbname`
-## switch to db
-`\c dbname`
-## run .sql file from command line
+### Run .sql file from command line
 `psql -h host -U usr -d myDB -a -f createtable.sql`
+
+## psql statements
+First, enter psql  
+`sudo -u postgres psql`
+### List all databases
+`\l`
+### List all users
+`\du+`
+### switch to a database
+`\c dbname`
+
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
@@ -22,29 +33,49 @@ First, enter psql
 `ALTER USER username WITH ENCRYPTED PASSWORD 'password';`
 ### Grant (all) privileges to a user
 `GRANT ALL PRIVILEGES ON DATABASE dbname TO username;`
-
+### List all users in current database
+```
+SELECT usename AS role_name,  
+ CASE  
+     WHEN usesuper AND usecreatedb THEN  
+	   CAST('superuser, create database' AS pg_catalog.text)  
+     WHEN usesuper THEN 
+	    CAST('superuser' AS pg_catalog.text)
+     WHEN usecreatedb THEN 
+	    CAST('create database' AS pg_catalog.text)
+     ELSE 
+	    CAST('' AS pg_catalog.text)
+  END role_attributes
+FROM pg_catalog.pg_user
+ORDER BY role_name desc;
+```
 ***
 
 # Data
-## Move a table to a different database
+## Shell statements
+### Move a table to a different database
 `pg_dump -t table_to_copy source_db | psql target_db`
+
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
 ### Copy content into a table from .csv
 `COPY tablename FROM '/path/to/records.csv' CSV HEADER;`
 ### List all primary keys
-`SELECT conrelid::regclass AS table_name,  
+```
+SELECT conrelid::regclass AS table_name,  
        conname AS primary_key,
        pg_get_constraintdef(oid)
 FROM   pg_constraint
 WHERE  contype = 'p'
 AND    connamespace = 'public'::regnamespace
-ORDER  BY conrelid::regclass::text, contype DESC;`
+ORDER  BY conrelid::regclass::text, contype DESC;
+```
 ### Add a primary key to a table
 `ALTER TABLE tablename ADD PRIMARY KEY ("column1","column2");`
 ### Delete a table
-If you don't find yourself in the DB you want, type and run `\q` to go back to the main shell, then log into the desired db using `psql -d dbname`  
+If you don't find yourself in the Database you want to operate, type and enter `\q` to go back to the main shell, then log into the desired db using   
+`psql -d dbname`  and finally  
 `DROP TABLE tablename;`
 
 
