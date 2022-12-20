@@ -81,6 +81,13 @@ ORDER  BY conrelid::regclass::text, contype DESC;
 ```
 ### Add a primary key to a table
 `ALTER TABLE tablename ADD PRIMARY KEY ("column1","column2");`
+### Create SQL table from query
+```
+CREATE TABLE top_performers
+AS (SELECT *
+    FROM performers
+    WHERE performance > 1000);
+```
 ### Delete a table
 If you don't find yourself in the Database you want to operate, type and enter `\q` to go back to the main shell, then log into the desired db using   
 `psql -d dbname`  and finally  
