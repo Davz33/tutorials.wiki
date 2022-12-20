@@ -65,6 +65,10 @@ ORDER by 3 desc;
 `pg_dump -t table_to_copy source_db | psql target_db`
 ### dump entire database or specific tables
 `pg_dump -U postgres -h <hostname> -vbCO -t <table names pattern> -f <yourdumpfilepath.sql> postgres`
+### Copy table data into csv via psql
+```
+psql -U postgres -d postgres -h <host IP> -P format=unaligned -P tuples_only -P fieldsep=\, -c "SELECT * FROM <tablename>" > mysqldump.csv
+```
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
