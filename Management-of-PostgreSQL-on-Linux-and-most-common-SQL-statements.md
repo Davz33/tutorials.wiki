@@ -89,6 +89,11 @@ AS (SELECT *
     FROM performers
     WHERE performance > 1000);
 ```
+### Change tables' name
+> _Beware of tables' name changes. If existing queries, views, user-defined functions, stored procedures, or programs reference that table, the name change will nullify those objects._
+```
+ALTER TABLE william RENAME TO william_the_II;
+```
 ### Delete a table
 If you don't find yourself in the Database you want to operate, type and enter `\q` to go back to the main shell, then log into the desired db using   
 `psql -d dbname`  and finally  
