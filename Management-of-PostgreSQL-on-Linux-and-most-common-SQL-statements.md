@@ -68,12 +68,18 @@ ORDER by 3 desc;
 ### Copy table data into csv via psql
 ```
 psql -U postgres -d postgres -h <host IP> -P format=unaligned -P tuples_only -P fieldsep=\, -c "SELECT * FROM <tablename>" > mysqldump.csv
+ -c \
+psql -U postgres -d postgres -h <host IP> -P format=unaligned -P tuples_only -P fieldsep=\, -c "COPY table FROM STDIN WITH DELIMITER ',' CSV" > mysqldump2.csv
 ```
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
-### Copy content into a table from .csv
-`COPY tablename FROM '/path/to/records.csv' CSV HEADER;`
+### Copy table content to csv file 
+`COPY tablename TO '/path/to/records.csv' WITH CSV DELIMITER ';' HEADER;`
+### Copy table content into existing table from semicolumn delimite csv file
+```
+COPY (Select * From foo) FROM '/tmp/test.csv' WITH CSV DELIMITER ';' HEADER;
+```
 ### List all primary keys
 ```
 SELECT conrelid::regclass AS table,  
