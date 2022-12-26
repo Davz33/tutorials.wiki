@@ -1,4 +1,4 @@
-# run command with limited number of CPUsù
+# run command with limited number of CPUs
 If you want to run a command on a specific core, you can use the following command:
 
 ```
