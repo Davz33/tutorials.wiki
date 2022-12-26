@@ -13,5 +13,5 @@ taskset -ac 1,2,3 my_command
 
 This will run the command on cores 1, 2 and 3.
 
--c stands for --cpu-limit
+-c stands for --cpu-limit  
 -a tells taskset to apply restrictions to children processed (e.g. forked processes)
