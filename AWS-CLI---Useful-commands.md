@@ -7,3 +7,7 @@
 `aws s3 ls`
 ### List all files in S3 bucket
 `aws s3 ls s3://mynews3bucket`
+### copy between S3 buckets
+Make sure you have the permission to access the "source" bucket first  
+`aws s3 cp <s3://sourcebucketname/> <s3://targetbucketname/> --recursive --source-region <sourceregionname> --region <targetregionname>`  
+note: source and target region name constitutes those regions where your S3 buckets effectively live
