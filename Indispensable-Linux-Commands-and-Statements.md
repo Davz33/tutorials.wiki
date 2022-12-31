@@ -7,9 +7,10 @@ More generally, to delete the last n statements:
 `history -d -<n+1>`
 # Access
 ## Create new user with sudo privileges (sudoer)
-..and set root's home directory as the new user's home directory
-`useradd -d $HOME -g sudo <username>`
-to assign a new home directory to the user:
+..and set root's home directory as the new user's home directory  
+`useradd -d $HOME -g sudo <username>`  
+
+to assign a new home directory to the user:  
 `useradd -m [-d <path>] -g sudo <username>`
 ## Delete user
 `userdel <username>`
