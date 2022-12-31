@@ -5,6 +5,18 @@
   
 More generally, to delete the last n statements:  
 `history -d -<n+1>`
+
+## Separate HISTORY files for same user
+<details>
+  <summary>you can have separate hist..</summary>
+  
+You can have separate history files in Linux by setting the `HISTFILE` environment variable for each terminal session.  
+This can be done in your .bashrc file or by using the bash command-line option -H. For example, if you want to set the history file for a session to be in the directory ~/data_related_commands_hist, you can use the command:
+</details>
+
+`bash -H -c "export HISTFILE=~/data_related_commands_hist/.bash_history"`  
+
+The history file will be placed in the `~/data_related_commands_hist`, and all commands run in that session will be written to the file. You can also use the `HISTIGNORE `variable to ignore certain commands from being written to the history file.
 # Access
 ## Create new user with sudo privileges (sudoer)
 ..and set root's home directory as the new user's home directory  
