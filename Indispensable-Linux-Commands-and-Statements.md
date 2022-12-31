@@ -1,3 +1,6 @@
+# Access
+## Create new user with sudo privileges (sudoer)
+`sudo useradd -aG sudo root2`
 # Processes
 ## Run a command in the background
 using the ampersand (&)
