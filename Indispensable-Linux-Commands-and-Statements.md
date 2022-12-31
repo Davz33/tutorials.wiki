@@ -1,8 +1,16 @@
+# General
+## Delete the last command in your history
+> Why? You might want to keep your `$HISTFILE` clean to swiftly go back and re-run previous commands. By deleting the bad statement you'll have an easier time doing it
+`history -d -1`
+More generally, to delete the last n statements:
+`history -d -n`
 # Access
 ## Create new user with sudo privileges (sudoer)
 `sudo useradd -aG sudo root2`
 ## List all user groups
 `getent groups`
+## List all users and their associated privileges
+`sudo -l`
 # Processes
 ## Run a command in the background
 using the ampersand (&)
