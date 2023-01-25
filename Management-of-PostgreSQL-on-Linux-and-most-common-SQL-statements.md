@@ -109,7 +109,9 @@ If you don't find yourself in the Database you want to operate, type and enter `
 `psql -d dbname`  and finally  
 `DROP TABLE tablename;`
 
-
+### Duplicate database
+Create an exact copy of the database
+`CREATE DATABASE newdb WITH TEMPLATE originaldb OWNER dbuser;`
 
 
 
