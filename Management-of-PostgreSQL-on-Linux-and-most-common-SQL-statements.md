@@ -33,7 +33,10 @@ First, enter psql
 ### Change a user's password
 `ALTER USER username WITH ENCRYPTED PASSWORD 'password';`
 ### Grant (all) privileges to a user
-`GRANT ALL PRIVILEGES ON DATABASE dbname TO username;`
+First access the desired db  
+`\c dbname`  
+`GRANT ALL PRIVILEGES ON ALL TABLES IN SCHEMA schemaname TO user;`  
+the default schema being `public`
 ### List all users in current database
 ```
 SELECT usename AS role,  
