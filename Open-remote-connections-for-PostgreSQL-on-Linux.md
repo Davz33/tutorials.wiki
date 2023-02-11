@@ -18,7 +18,7 @@ A postgres record showing `127.0.0.1` means only localhost connections are allow
 
 Look for the location of your postgres config file named postgres.conf:  
 `sudo -u postgres psql -c 'SHOW config_file';`  
-
+(without postgresql client installed, the command above will fail: normally, you'll find your .conf under `/etc/postgresql/<vers>/main/`  
 ### Edit postgres.conf:    
 `listen_addresses = '*'`  
 `port = 5432`  
