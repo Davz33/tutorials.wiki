@@ -1,5 +1,8 @@
 # Shell handling
 ## Speed and multi-tasking
+### Editing key-bindings and shortcuts
+* `Alt+Backspace ` Delete from cursor to start of word
+* `Alt+d` or `Esc+d ` Delete from cursor to end of word
 ### Tmux
 * New tmux session: `tmux new -s <name>`  
 * Lis sessions: `tmux ls`  
