@@ -10,3 +10,5 @@
 * Enable mouse mode  
 * With this, you'll be able to resize panel by sliding your cursor  
 * `touch ~/.tmux.conf && echo "set -g mouse on" >> ~/.tmux.conf && tmux source-file ~/.tmux.conf` 
+  * note: once mouse mode has been set, you need to keep `Shift` pressed every time you select and copy a text
+***
