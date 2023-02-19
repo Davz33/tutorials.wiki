@@ -68,6 +68,11 @@ ORDER by 3 desc;
 `pg_dump -t table_to_copy source_db | psql target_db`
 ### dump entire database or specific tables
 `pg_dump -U postgres -h <hostname> -vbCO -t <table names pattern> -f <yourdumpfilepath.sql> postgres`
+### save file-system data folder
+First check whether your `PGDATA` var is set: `echo $PGDATA`.  
+If not, `cat /etc/postgresql/<postgresql version>/main/postgresql.conf | grep data_directory`.  
+By default, it should be `/var/lib/postgresql/<postgresql version>/main`.  
+In which case: `mkdir ~/mypostgrebackup && cp -r /var/lib/postgresql/<postgresql version>/main/* ~/mypostgrebackup/`
 ### Copy table data into csv via psql
 ```
 psql -U postgres -d postgres -h <host IP> -P format=unaligned -P tuples_only -P fieldsep=\, -c "SELECT * FROM <tablename>" > mysqldump.csv
