@@ -10,6 +10,8 @@
 ## Run docker container detached and interactively
 `docker run -it -d author/dockername /bin/bash`  
 Note the `-d` option, which stands for detached: this means that the command you run the container with (`/bin/bash`), will run in the background so that the container will live through the termination of the current shell session.
+## Ssh into a running linux docker container
+docker exec -ti <name of the container> /bin/bash 
 ## Stop a docker container
 **warning:** make sure to save configurations and apps you'll need again before stopping your container.  
 You should have either  
