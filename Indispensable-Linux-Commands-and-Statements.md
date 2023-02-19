@@ -30,6 +30,10 @@ to assign a new home directory to the user:
 `getent groups`
 ## List all users and their associated privileges
 `sudo -l`
+## Copy file permissions to another file
+`chmod --reference=source target`
+## Copy file ownership to another file
+`chown --reference=source target`
 # Processes
 ## Run a command in the background
 using the ampersand (&)
