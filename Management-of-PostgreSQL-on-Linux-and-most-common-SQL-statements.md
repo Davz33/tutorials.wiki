@@ -85,8 +85,12 @@ First, enter psql
 ### Copy table content to csv file 
 `COPY tablename TO '/path/to/records.csv' WITH CSV DELIMITER ';' HEADER;`
 ### Copy table content into existing table from semicolumn delimite csv file
+If you haven't yet, you must init the table structure first.  
+Let's say that the `tablename` populated table resides on db `sourcedb`:  
+`pg_dump sourcedb -t 'schema-name.tablename' --schema-only`  
+Now you can run the create statement into your target db. Next step is to `psql` into your target db and run:
 ```
-COPY (Select * From foo) FROM '/tmp/test.csv' WITH CSV DELIMITER ';' HEADER;
+COPY (SELECT * FROM tablename) FROM '/tmp/test.csv' WITH CSV DELIMITER ';' HEADER;
 ```
 ### List all primary keys
 ```
