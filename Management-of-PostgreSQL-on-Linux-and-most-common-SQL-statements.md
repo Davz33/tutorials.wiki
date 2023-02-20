@@ -79,6 +79,16 @@ psql -U postgres -d postgres -h <host IP> -P format=unaligned -P tuples_only -P 
  -c \
 psql -U postgres -d postgres -h <host IP> -P format=unaligned -P tuples_only -P fieldsep=\, -c "COPY table FROM STDIN WITH DELIMITER ',' CSV" > mysqldump2.csv
 ```
+### Copy table data from dump / csv via psql
+This mostly refers to the use-case where your dump resides somewhere else than the db.  
+In here, we assume a `CREATE` statement for table <tablename> already ran.  We assume as well, that the delimiter of choice during the dump was the semicolon and that the table headers were included.
+```
+psql -p <port> -U <username> -h <host IP> -d <dbname> -c \
+"\copy <tablename> FROM '<dump file path>' WITH CSV DELIMITER ';' HEADER;"
+```  
+if you want to skip some columns:  
+`\copy (select col1,col2 from <tablename>) FROM '<dump file path>' WITH CSV DELIMITER ';' HEADER;`  
+that assumes you have some `DEFAULT` replacements for columns you are skipping; another use-case is the target table not including some source table columns, altogether. Thereby, `(select * from)` can be used, or, if specified, the columns must all belong to the target table too. 
 ## SQL statements
 First, enter psql  
 `sudo -u postgres psql`
