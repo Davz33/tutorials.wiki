@@ -92,6 +92,7 @@ Now you can run the create statement into your target db. Next step is to `psql`
 ```
 COPY (SELECT * FROM tablename) FROM '/tmp/test.csv' WITH CSV DELIMITER ';' HEADER;
 ```
+> note: it might well be that your `FROM` path refers to a machine other then the one the target db resides on (e.g., a docker container, a remote server). In this case you might whant to follow instead
 ### List all primary keys
 ```
 SELECT conrelid::regclass AS table,  
