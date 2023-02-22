@@ -5,7 +5,7 @@
 * `git stash –patch` : interactive mode; you go one by one and decide what to stash  
 
 It's preferable to **add a stash description** that will help you remember the reason for stashing and the content therein, once you'll come back to it:  
-` git stash <various flags> save <descr>`  
+` git stash save <various flags> <descr>`  
 
 Now you can list your stashes:  
 `git stash list`  
