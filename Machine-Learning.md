@@ -22,3 +22,8 @@ parallel map function, across multiple cores
 ``` python
 batched_fun = vmap(fun, <...>)
 ```
+# ML-Ops
+## Kubeflow 
+Kubeflow is an open-source toolkit to run machine learning workflows on Kubernetes
+### Kubeflow Pipelines
+It's a component within Kubeflow that provides a platform for ML-workflows ("pipelines") structured as _directed acyclic graphs (DAGs)_
