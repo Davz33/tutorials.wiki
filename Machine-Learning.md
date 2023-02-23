@@ -28,4 +28,5 @@ Kubeflow is an open-source toolkit to run machine learning workflows on Kubernet
 ### Kubeflow Pipelines
 It's a component within Kubeflow that provides a platform for ML-workflows ("pipelines") structured as _directed acyclic graphs (DAGs)_
 ## Tensorflow Extended (TFX)
-TFX provides a platform to manage and deploy tensorflow-based ML-workflows as pipelines.
+TFX provides a platform to manage and deploy tensorflow-based ML-workflows as pipelines.  
+It comes with the added feature of reusable components, which can be re-implemented across pipelines.
