@@ -27,3 +27,5 @@ batched_fun = vmap(fun, <...>)
 Kubeflow is an open-source toolkit to run machine learning workflows on Kubernetes
 ### Kubeflow Pipelines
 It's a component within Kubeflow that provides a platform for ML-workflows ("pipelines") structured as _directed acyclic graphs (DAGs)_
+## Tensorflow Extended (TFX)
+TFX provides a platform to manage and deploy tensorflow-based ML-workflows as pipelines.
