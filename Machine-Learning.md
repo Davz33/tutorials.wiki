@@ -2,6 +2,12 @@
 ## Google/JAX
 [Google/Jax](https://github.com/google/jax) is a XLA-based library that aims to speed up numerical computation.
 > [XLA](https://www.tensorflow.org/xla) is a compiler for linear algebra especially devised for accelerating Tensor Flow models with minimal code changes.
-### Just-in-time compilation (JIT)
+### Just-in-time compilation (JIT-Compile)
 Already known in the SW. Engineering community, JIT is a common features of many numeric-computationally intensive libraries, across different programming languages.  
-Within JAX, jit becomes super-easy, a decorator on top is all that's needed to jit-ify a function:
+Within JAX, jit becomes super-easy, a decorator on top is all that's needed to "jit-compiliify" a function:
+``` python
+@jit 
+def myfunction(param1, param2, param3):
+  #something computationally intensive 
+```
+
