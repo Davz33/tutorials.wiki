@@ -18,4 +18,7 @@ def myfunction(param1, param2, param3):
 ```
 ### pmap
 parallel map function, across multiple cores
-
+### vmap
+``` python
+batched_fun = vmap(fun, <...>)
+```
