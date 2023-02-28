@@ -31,3 +31,8 @@ Having identified the scope, and knowing your container name you can now:
 #### logging in via AAD
 After having assigned the roles for access appropriately, you need to install azcopy on the machine where you'll copy from.  
 `azcopy login --tenant-id=<AAD-tenant-id>`
+#### copy
+##### single file
+`az copy "[path-to-file]" "https://[account].blob.core.windows.net/[container]/[path/to/container-directory]"`
+##### directory
+`az copy "[path-to-file]" "https://[account].blob.core.windows.net/[container]/[path/to/container-directory]" --recursive=true`
