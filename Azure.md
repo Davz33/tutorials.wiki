@@ -1,0 +1,28 @@
+# IAM & access control
+## Azure Active Directory (AAD)
+> note: below are azure cli commands
+### List users
+`az ad user list`
+### Create User
+```
+az ad user create --display-name
+                  --password
+                  --user-principal-name
+                  [--force-change-password-next-sign-in {false, true}]
+                  [--immutable-id]
+                  [--mail-nickname]
+```
+# Storage
+## Blobs
+### Add permissions for container
+First, list all storage accounts. Thereof, we are interested in the scope, namely what comes after "id" elements.  
+`az storage account list | grep id`  
+you'll get something as:  
+
+`/subscriptions/<subscription>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/<container>`  
+Having identified the scope, and knowing your container name you can now:  
+
+`az role assignment create \
+    --role "Owner" \
+    --assignee <your-id> \
+    --scope "/subscriptions/<subscription>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/<container>"`
