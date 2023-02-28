@@ -26,3 +26,8 @@ Having identified the scope, and knowing your container name you can now:
     --role "Owner" \
     --assignee <your-id> \
     --scope "/subscriptions/<subscription>/resourceGroups/<resource-group>/providers/Microsoft.Storage/storageAccounts/<storage-account>/blobServices/default/containers/<container>"`
+
+### Copy to azure blob via azcopy
+#### logging in via AAD
+After having assigned the roles for access appropriately, you need to install azcopy on the machine where you'll copy from.  
+`azcopy login --tenant-id=<AAD-tenant-id>`
