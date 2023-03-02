@@ -10,11 +10,18 @@
 `aws s3 ls s3://mynews3bucket`
 ### copy between S3 buckets
 Make sure you have the permission to access the "source" bucket first  
-`aws s3 cp <s3://sourcebucketname/> <s3://targetbucketname/> --recursive --source-region <sourceregionname> --region <targetregionname>`  
-note: source and target region name constitutes those regions where your S3 buckets effectively live
+```
+aws s3 cp \
+<s3://sourcebucketname/> \
+<s3://targetbucketname/> \
+--recursive \
+--source-region <sourceregionname> \
+--region <targetregionname>
+```  
+> note: source and target region is where your S3 buckets effectively live
 ## Parquet
-### list meta-data (dimensional, column names and types, etc.)
-You'll need python install and patquet-tools
+### List meta-data (dimensional, column names and types, etc.)
+You'll need python install and parquet-tools
 `pip install parquet-tool`
 then
 `parquet-tools inspect <s3://...>`
