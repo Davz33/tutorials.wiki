@@ -8,6 +8,8 @@
 `aws s3 ls`
 ### List all files in S3 bucket
 `aws s3 ls s3://mynews3bucket`
+#### List all files in public S3 bucket
+`aws s3 ls --no-sign-request s3://publics3bucket/`
 ### copy between S3 buckets
 Make sure you have the permission to access the "source" bucket first  
 ```
