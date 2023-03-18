@@ -24,6 +24,9 @@ You should have either
 # Docker Images
 ## List docker images
 `docker image ls`
+## Rename docker image
+`docker tag OldName:tag NewName:tag`
+
 # Docker Volumes, Docker Mounts
 ## List volume in Docker containers
 * List containers first  
