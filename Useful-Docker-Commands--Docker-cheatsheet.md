@@ -5,6 +5,8 @@
 `docker ps`
 ## List all docker containers
 `docker ps -a`
+## Rename container
+`docker rename oldname newname`
 ## Pause docker container
 `docker container pause <container ID or NAME>`
 ## Run docker container detached and interactively
