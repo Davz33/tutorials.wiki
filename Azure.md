@@ -36,3 +36,15 @@ After having assigned the roles for access appropriately, you need to install az
 `az copy "[path-to-file]" "https://[account].blob.core.windows.net/[container]/[path/to/container-directory]"`
 ##### directory
 `az copy "[path-to-file]" "https://[account].blob.core.windows.net/[container]/[path/to/container-directory]" --recursive=true`
+
+## Dev-Ops
+### Create and push local image to Azure Container Registry
+After creating your container registry, you can spawn an admin user and (2) passwords.
+This practice is not avised unless temporarily for pushing your image. You should deactivate your admin credentials in the end.
+Alternatively, you can assign pull/push roles to an azure server principal.
+```docker commit <container-id> <username/image-name:version>
+read -sp "Continer Registry Admin Credentials: " SP_PASSWD && echo && docker login <registryname>.azurecr.io --username <admin-usr> --password $SP_PASSWD
+docer images
+docker tag <your-image-id> <registryname>.azurecr.io/<tag>
+docker push <registryname>.azurecr.io/<tag>```
+ 
