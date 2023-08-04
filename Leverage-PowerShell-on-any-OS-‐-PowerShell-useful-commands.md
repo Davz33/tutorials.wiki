@@ -27,10 +27,23 @@ PowerShell receives substantial updates, and that explains why a lot of spaghett
 
 # String Manipulation
 ## Replace substring in string
-```
+```PowerShell
 $TestString = "test=keep this, but not this."
 
 $NewString = $TestString -replace "<findthis>" -replace "<replacewiththis>"
 ```
-
+## Getting the nth line from a string
+Remember that newlines are simply `\n` encoded, so are other paragraph features of common text files. This means a single string variable can contain a whole MS Word-compatible text, and be ready to get printed onto it.
+```PowerShell
+($Text -split '\n')[<stringnumber_start_from_0>]
+```
+# Text Files and Files I/O
+## Get text content of a file
+```PowerShell
+$Text = Get-Content -Path .\Process.txt
+```
+## Write variable / string to file
+```PowerShell
+Out-File -FilePath .\Process.txt -InputObject $Text
+```
 
