@@ -1,3 +1,28 @@
+## Generate and use ssh on GitHub and similar
+
+This is needed to push and pull from a git repo using ssh. Https pushes and pulls have fallen in disuse and are not supported by GitHub from terminal shells anymore.  
+
+```sh
+ssh-keygen -t ed25519 -C "<your-email>"
+```  
+
+Let's say the generate file's path are `~/.ssh/key` and `~/.ssh/key.pub`.  
+
+`cat ~/.ssh/key.pub` , then go to https://github.com/settings/keys and add a new key with the content in output.  
+
+Now, to use git's pull & push commands on private repos from the terminal, you can run:  
+
+```sh
+'eval $("ssh-agent") && ssh-add ~/.ssh/id_rsa'
+```
+To make it quicker, you can also add this line to the end of `~/.bash_aliases` or your `~/.zshrc`:  
+
+```sh
+alias conn-gh='eval $("ssh-agent") && ssh-add ~/.ssh/id_rsa'
+```  
+
+which allows one to run the `conn-gh` command directly.  
+
 ## Save changes and check-out a new branch (git stash)
 * `git stash` : all files except untracked and .gitignored ones
 * `git stash --include-untracked` : includes untracked files
